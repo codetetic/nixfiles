@@ -103,6 +103,9 @@ in
   wayland.windowManager.sway.enable = true;
   programs.discord.enable = true;
   programs.discord.package = pkgsWeekly.discord;
+  # Discord rewrites settings.json itself, replacing the home-manager symlink
+  # with a plain file, so every activation after a launch would refuse to clobber it.
+  home.file."${config.xdg.configHome}/discord/settings.json".force = true;
   programs.firefox.enable = true;
   programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
   programs.rofi.enable = true;

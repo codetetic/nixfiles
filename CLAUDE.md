@@ -66,7 +66,7 @@ src/system/hardware.nix        shared: bootloader, ZFS layout, zram
 src/system/<host>/hardware.nix host: kernel, disks by UUID, GPU, bluetooth, hostName/hostId
 src/system/configuration.nix   shared: locale, pipewire, greetd, sway, fonts, networking, flatpak
 src/system/claude-code.nix     shared: claude-code sandbox policy (/etc managed settings)
-src/system/<host>/configuration.nix  host: steam, podman/libvirtd, per-host services
+src/system/<host>/configuration.nix  host: steam, podman/k3s, per-host services
 ```
 
 home-manager is a NixOS module here (not a standalone flake output), with `useGlobalPkgs`, so home
