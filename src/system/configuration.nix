@@ -102,6 +102,7 @@ in
   # until something first asks for it.
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;
+  programs.seahorse.enable = true;
 
   # programs.sway already turns on security.polkit, but that is only the
   # daemon; the dialog that asks for the password was GNOME Shell's. soteria is

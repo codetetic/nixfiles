@@ -72,16 +72,10 @@ in
 
   # Virtualisation
   virtualisation = {
-    podman = {
-      enable = true;
-      dockerCompat = true;
-      dockerSocket.enable = true;
-    };
-    libvirtd.enable = true;
+    podman.enable = true;
   };
   users.users.${user.name}.extraGroups = [
     "podman"
-    "libvirtd"
     "plugdev"
   ];
   # Allow podman to use port 80
