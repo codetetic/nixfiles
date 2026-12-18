@@ -17,22 +17,24 @@ let
   # GE-Proton can open an rtsp:// / rtspt:// source — which is what VRCDN and
   # most DJ worlds hand out as their low-latency stream, so the screen sits on
   # "Loading" while everyone else hears the set. Not in nixpkgs; it ships the
-  # same tarball layout as GE-Proton, so this reuses that derivation and swaps
-  # the source. steamDisplayName also replaces the tool's internal name in
-  # compatibilitytool.vdf, which is the key Steam stores the per-game choice
+  # same tarball layout as GE-Proton, so it is built with the same
+  # mkProtonBinDerivation. steamDisplayName also replaces the tool's internal
+  # name in compatibilitytool.vdf, which is the key Steam stores the per-game choice
   # under: pinning it means a version bump here does not unset the tool on
   # VRChat. Bump version and hash together, from
   # https://github.com/SpookySkeletons/proton-rtsp/releases
-  proton-rtsp = (pkgs.proton-ge-bin.override { steamDisplayName = "Proton-RTSP"; }).overrideAttrs (
-    finalAttrs: _: {
-      pname = "proton-rtsp-bin";
-      version = "proton-rtsp-11.0-20260609-4";
+  proton-rtsp = pkgs.mkProtonBinDerivation (finalAttrs: {
+    pname = "proton-rtsp-bin";
+    version = "proton-rtsp-11.0-20260609-4";
+    steamDisplayName = "Proton-RTSP";
+    variants.x86_64-linux = {
+      toolName = finalAttrs.version;
       src = pkgs.fetchzip {
         url = "https://github.com/SpookySkeletons/proton-rtsp/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
         hash = "sha256-ENLAPkz6PhqBpGibwjnWJE8NEnUnmoM81IuPQB9Ufoc=";
       };
-    }
-  );
+    };
+  });
 in
 {
   # Programmes

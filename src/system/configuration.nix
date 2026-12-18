@@ -92,6 +92,8 @@ in
   catppuccin = {
     flavor = "mocha";
     accent = "mauve";
+    enable = true;
+    autoEnable = false;
     tty.enable = true;
   };
 
@@ -252,8 +254,6 @@ in
     (aspellWithDicts (
       dicts: with dicts; [
         en
-        en-computers
-        en-science
       ]
     ))
   ];

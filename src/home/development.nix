@@ -3,7 +3,7 @@
 {
   home.packages = with pkgs; [
     dig
-    silver-searcher
+    silver-searcher-ng
     nixd
     nixfmt
   ];

@@ -68,5 +68,8 @@ in
   # catppuccin.cursors in theme.nix only sets home.pointerCursor, which is
   # backend-independent; the GTK half is opt-in and is what puts
   # gtk-cursor-theme-name in settings.ini.
-  home.pointerCursor.gtk.enable = true;
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = true;
+  };
 }

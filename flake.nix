@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs = {
-      url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-26.05-chilled/0.1";
+      url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-26.11-chilled/0.1";
     };
 
     # Fast-moving packages that we want fresher than the chilled channel.
@@ -12,17 +12,17 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     catppuccin = {
-      url = "github:catppuccin/nix/release-26.05";
+      url = "github:catppuccin/nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
     };
 
     dw-proton = {

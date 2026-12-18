@@ -4,7 +4,11 @@
     flavor = "mocha";
     accent = "mauve";
 
-    enable = false;
+    # Since 26.11 `enable` is a master switch every port also requires, and
+    # `autoEnable` is what used to be `enable`: keep it off so each program is
+    # still opted in below and a new home-manager module is not themed silently.
+    enable = true;
+    autoEnable = false;
 
     btop.enable = true;
     fzf.enable = true;

@@ -85,12 +85,12 @@ Three extra arguments are threaded into every system *and* home module via `spec
   (`pkgs.system` is deprecated and warns). `claude-code` comes this way too, from
   `sadjow/claude-code-nix`, which tracks upstream releases far closer than any nixpkgs channel.
 - `pkgsWeekly` — a second nixpkgs instance from the `nixpkgs-weekly` input, for packages that need
-  to be fresher than the chilled 26.05 channel (currently `zoom-us` and `discord`). It is imported by
+  to be fresher than the chilled 26.11 channel (currently `zoom-us` and `discord`). It is imported by
   hand in `flake.nix`, so `nixpkgs.config` from the module system does *not* apply to it — its
   `allowUnfree` is set at the import site.
 
-nixpkgs is pinned to DeterminateSystems' *chilled* 26.05 via flakehub, not to a github ref.
-`home-manager`, `catppuccin` and `nixvim` all track matching `26.05` release branches — bump them
+nixpkgs is pinned to DeterminateSystems' *chilled* 26.11 via flakehub, not to a github ref.
+`home-manager`, `catppuccin` and `nixvim` all track matching `26.11` release branches — bump them
 together.
 
 ### Home modules
@@ -160,8 +160,10 @@ that directory is read-only from inside the sandbox.
 Catppuccin Mocha/mauve is applied in two disconnected places, and both must be edited for a palette
 change:
 
-- `src/home/theme.nix` — home-manager side. `catppuccin.enable = false` deliberately; each program
-  is opted in individually so a new home-manager module does not silently get themed.
+- `src/home/theme.nix` — home-manager side. `catppuccin.autoEnable = false` deliberately; each
+  program is opted in individually so a new home-manager module does not silently get themed.
+  `catppuccin.enable` is on because since 26.11 every port also requires it as a master switch; the
+  NixOS side sets the same pair.
 - `src/system/configuration.nix` — NixOS side, `catppuccin.tty.enable`, which is what colours the
   tuigreet login prompt. The palette is repeated there because those are NixOS options, not
   home-manager ones.
