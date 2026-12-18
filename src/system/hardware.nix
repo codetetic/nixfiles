@@ -8,6 +8,7 @@
   boot.initrd.kernelModules = [ ];
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.bootCounting.enable = true;
 
   # Filesystems
   # See: https://blog.hetherington.uk/2025/02/installing-nixos-on-a-thinkpad-t480s-with-encrypted-zfs-2/
