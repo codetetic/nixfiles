@@ -1,9 +1,9 @@
 { config, lib, ... }:
 {
-  # Shared font settings, so ghostty, rofi, waybar and vscodium can't drift
+  # Shared font settings, so ghostty, rofi, waybar and swaylock can't drift
   # apart. The size is stated once in points; sizePx below converts it for the
-  # consumers that want pixels, which is what kept ghostty and vscodium
-  # looking different despite both reading the same number.
+  # consumers that want pixels, which would otherwise look different
+  # despite reading the same number.
   options.local.fonts.mono = {
     name = lib.mkOption {
       type = lib.types.str;
@@ -25,8 +25,8 @@
       readOnly = true;
       description = ''
         {option}`size` in CSS pixels, for consumers that measure that way:
-        vscodium (an electron app, so its fontSize is CSS px) and waybar's
-        stylesheet. Do not set this; it is derived from {option}`size`.
+        swaylock's font-size and waybar's stylesheet.
+        Do not set this; it is derived from {option}`size`.
       '';
     };
   };

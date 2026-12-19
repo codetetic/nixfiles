@@ -404,7 +404,7 @@
 
     lsp.servers.nixd = {
       enable = true;
-      # Same settings vscodium hands nixd, one level deeper: `config` here is
+      # Shared settings from nixd.nix, one level deeper: `config` here is
       # the vim.lsp.config table, and LSP settings live under its `settings`
       # key, which nixd namespaces by server name.
       config.settings.nixd = config.local.nixd.settings;

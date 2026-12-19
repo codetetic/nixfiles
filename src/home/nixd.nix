@@ -13,16 +13,14 @@ let
   host = osConfig.networking.hostName;
 in
 {
-  # Shared nixd settings, so vscodium and nixvim can't drift apart — the same
-  # reasoning as fonts.nix. Both editors run the same nixd binary from
-  # development.nix; only the way they hand it settings differs.
+  # nixd settings, kept apart from the editor that hands them over (nixvim.nix)
+  # so another LSP client can reuse them. The nixd binary is in development.nix.
   options.local.nixd.settings = lib.mkOption {
     type = lib.types.attrs;
     readOnly = true;
     description = ''
       Contents of nixd's `nixd` settings table, as its LSP clients pass it:
-      {option}`programs.vscodium` under `nix.serverSettings.nixd`, nixvim under
-      `lsp.servers.nixd.config.settings.nixd`. Do not set this.
+      nixvim under `lsp.servers.nixd.config.settings.nixd`. Do not set this.
     '';
   };
 

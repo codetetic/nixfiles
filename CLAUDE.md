@@ -96,7 +96,7 @@ together.
 ### Home modules
 
 `src/home/default.nix` imports every `src/home/*.nix`; those files contain **settings only**. The
-`enable` toggles for the main programs (git, fish, sway, nixvim, vscodium, waybar, rofi, …) live in
+`enable` toggles for the main programs (git, fish, sway, nixvim, waybar, rofi, …) live in
 `src/system/bebop/home.nix`, so that file is the readable inventory of what the user actually runs.
 Background helpers and plumbing with no counterpart there (mako, yazi, fzf, btop, autotiling,
 swaylock/swayidle, swappy, udiskie, blueman-applet, `gtk`, `qt`) enable themselves inside their own

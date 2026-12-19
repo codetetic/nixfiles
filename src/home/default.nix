@@ -28,7 +28,6 @@
     ./theme.nix
     ./udiskie.nix
     ./utilities.nix
-    ./vscodium.nix
     ./wallpaper.nix
     ./waybar.nix
     ./yazi.nix

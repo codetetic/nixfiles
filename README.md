@@ -53,7 +53,8 @@ split axis (longest side) before each new window, so there is nothing to split b
 | `Mod+Tab` | Next workspace |
 | `Mod+Shift+Tab` | Previous workspace |
 
-Windows are auto-assigned: **3** = VSCodium (`codium`), **9** = Discord.
+Windows are auto-assigned: **2** = Helium, **5** = Steam games (Proton or gamescope), **8** = Steam,
+**9** = Discord and the Steam friends list.
 Sway starts focused on workspace 1.
 
 ### Scratchpad

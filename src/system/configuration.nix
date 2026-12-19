@@ -98,7 +98,7 @@ in
   };
 
   # GDM unlocked the keyring as part of signing in. greetd has to be told to,
-  # or it stays locked and vscodium prompts for a password the first time it
+  # or it stays locked and an app prompts for a password the first time it
   # reaches for a secret. That only covers the tuigreet path: the autologin
   # above never sees a password, so on a normal boot the keyring stays locked
   # until something first asks for it.
@@ -193,9 +193,8 @@ in
   xdg.portal.xdgOpenUsePortal = true;
 
   # Set here rather than only in the shells: sway is started without sourcing
-  # ~/.profile, so anything launched from the session (vscodium and its
-  # integrated terminals included) would otherwise have no EDITOR and fall
-  # back to nano/vi.
+  # ~/.profile, so anything launched from the session would otherwise
+  # have no EDITOR and fall back to nano/vi.
   environment.sessionVariables.EDITOR = "nvim";
   environment.sessionVariables.VISUAL = "nvim";
 
