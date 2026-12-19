@@ -80,7 +80,15 @@
       # this config asks for that, so rather than chase the cause this just
       # claims workspace 1 once the config has finished loading. Plain exec,
       # not exec_always, so a config reload does not yank focus.
-      startup = [ { command = "swaymsg workspace 1"; } ];
+      startup = [
+        # ghostty has no assign, and opens on whichever workspace was focused
+        # when it was launched, so it has to wait for the switch.
+        { command = "swaymsg 'workspace 1; exec ghostty'"; }
+        { command = "helium"; }
+        { command = "steam -silent"; }
+        { command = "discord --start-minimized"; }
+      ];
+
       # Sway's defaults, minus the layout and scratchpad bindings, plus
       # everything below.
       keybindings = lib.mkOptionDefault {
