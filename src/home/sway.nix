@@ -56,22 +56,6 @@
       floating.titlebar = false;
 
       window.commands = [
-        # By title, so Steam's dialogs and chat windows, which share its class,
-        # still open wherever they were launched from.
-        {
-          criteria = {
-            class = "^steam$";
-            title = "^Steam$";
-          };
-          command = "move container to workspace number 8";
-        }
-        {
-          criteria = {
-            class = "^steam$";
-            title = "^Friends List";
-          };
-          command = "move container to workspace number 9";
-        }
         # Games: Proton names the class after the Steam app ID, and gamescope
         # hides it behind its own app_id.
         {
@@ -84,9 +68,11 @@
         }
       ];
 
-      # app_id, not class: both run natively on wayland via NIXOS_OZONE_WL.
+      # app_id, not class, for the ones that run natively on wayland via
+      # NIXOS_OZONE_WL. Steam is still on Xwayland.
       assigns = {
         "2" = [ { app_id = "^helium$"; } ];
+        "8" = [ { class = "^steam$"; } ];
         "9" = [ { app_id = "discord"; } ];
       };
 
